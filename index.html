@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Recrutamento e Seleção — Carpediem Homes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--or:#E8651A;--nv:#1C2E5E;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#F0F2F6;color:#1A1A2E;}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:var(--nv);display:flex;align-items:center;padding:0 20px;height:46px;overflow-x:auto;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+.nav a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:13px;padding:0 14px;height:46px;display:flex;align-items:center;gap:5px;white-space:nowrap;border-bottom:2px solid transparent;transition:color 0.15s,border-color 0.15s;}
+.nav a:hover{color:#fff;border-bottom-color:var(--or);}
+.nav a i{font-size:14px;}
+
+/* HERO */
+.hero{background:var(--nv);padding:28px 32px;display:flex;align-items:center;gap:14px;}
+.hero-logo{width:48px;height:48px;border-radius:50%;background:var(--or);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hero-logo i{font-size:24px;color:#fff;}
+.hero h1{font-size:22px;font-weight:700;color:#fff;line-height:1.2;}
+.hero p{font-size:12px;color:rgba(255,255,255,0.6);margin-top:3px;}
+
+/* LAYOUT */
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 60px;}
+section{margin-top:32px;}
+.sec-title{font-size:16px;font-weight:700;color:var(--nv);padding-bottom:10px;border-bottom:2px solid var(--or);margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.sec-title i{font-size:18px;color:var(--or);}
+
+/* APRESENTAÇÃO */
+.apres{background:#fff;border-radius:10px;border:1px solid rgba(28,46,94,0.1);border-left:4px solid var(--nv);padding:16px 20px;margin-bottom:20px;}
+.apres p{font-size:13px;color:#374151;line-height:1.7;margin-bottom:8px;}
+.apres p:last-child{margin-bottom:0;}
+
+/* OBJETIVOS */
+.sub-title{font-size:13px;font-weight:700;color:var(--nv);margin-bottom:10px;}
+.obj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:22px;}
+.obj-item{background:#fff;border-radius:8px;border:1px solid rgba(28,46,94,0.08);padding:10px 14px;display:flex;align-items:flex-start;gap:10px;}
+.obj-num{width:22px;height:22px;border-radius:50%;background:var(--or);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.obj-text{font-size:12px;color:#374151;line-height:1.45;}
+
+/* PRINCÍPIOS */
+.princ-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+.princ-card{background:#fff;border-radius:10px;border:1px solid rgba(28,46,94,0.1);border-top:3px solid var(--or);padding:14px 16px;}
+.princ-title{font-size:13px;font-weight:700;color:var(--nv);margin-bottom:5px;}
+.princ-desc{font-size:12px;color:#6B7280;line-height:1.5;}
+
+/* RESPONSABILIDADES */
+.resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:600px){.resp-grid{grid-template-columns:1fr;}}
+.resp-card{background:#fff;border-radius:10px;border:1px solid rgba(28,46,94,0.1);overflow:hidden;}
+.resp-header{padding:12px 16px;display:flex;align-items:center;gap:8px;}
+.resp-header.gp{background:var(--nv);}
+.resp-header.gs{background:var(--or);}
+.resp-header i{font-size:16px;color:#fff;}
+.resp-header span{font-size:13px;font-weight:700;color:#fff;}
+.resp-list{padding:12px 16px;list-style:none;}
+.resp-list li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid rgba(28,46,94,0.05);font-size:12px;color:#374151;line-height:1.4;}
+.resp-list li:last-child{border-bottom:none;}
+.resp-list li i{font-size:12px;color:var(--or);flex-shrink:0;margin-top:2px;}
+
+/* FLUXO */
+.sla-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.sla-chip{background:rgba(28,46,94,0.08);color:var(--nv);padding:4px 12px;border-radius:100px;font-size:12px;display:flex;align-items:center;gap:4px;}
+.sla-chip i{font-size:13px;}
+.sla-total{background:var(--or);color:#fff;font-weight:600;}
+.flow-hint{font-size:12px;color:#6B7280;margin-bottom:10px;display:flex;align-items:center;gap:5px;}
+.flow-outer{overflow-x:auto;padding-bottom:10px;}
+.flow-inner{display:inline-flex;flex-direction:column;padding:4px 2px;gap:0;}
+.steps-row{display:flex;align-items:center;}
+.outcome-row{display:flex;align-items:flex-start;margin-top:5px;}
+
+/* Step cards */
+.step-card{width:122px;flex-shrink:0;cursor:pointer;background:#fff;border:1.5px solid rgba(28,46,94,0.12);border-radius:12px;padding:10px 8px 8px;text-align:center;transition:all 0.15s;user-select:none;}
+.step-card:hover{border-color:var(--or);border-width:2px;transform:translateY(-2px);box-shadow:0 4px 16px rgba(232,101,26,0.12);}
+.step-card.locked{border-color:var(--or);border-width:2px;background:rgba(232,101,26,0.04);transform:translateY(-2px);box-shadow:0 4px 20px rgba(232,101,26,0.18);}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--or);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;}
+.step-icon{font-size:22px;color:var(--nv);display:block;margin-bottom:4px;}
+.step-title{font-size:11px;font-weight:600;color:var(--nv);line-height:1.3;margin-bottom:5px;}
+.badge-row{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin-bottom:3px;}
+.badge{font-size:10px;padding:1px 6px;border-radius:4px;font-weight:600;}
+.badge-gp{background:rgba(28,46,94,0.09);color:var(--nv);}
+.badge-gs{background:rgba(232,101,26,0.12);color:var(--or);}
+.badge-sla{font-size:10px;padding:2px 6px;border-radius:4px;background:rgba(232,101,26,0.08);color:var(--or);border:1px solid rgba(232,101,26,0.25);margin-top:3px;display:inline-block;}
+.fc-arrow{width:18px;height:2px;background:rgba(28,46,94,0.2);flex-shrink:0;align-self:center;position:relative;}
+.fc-arrow::after{content:'';position:absolute;right:-1px;top:-4px;border-left:8px solid rgba(28,46,94,0.28);border-top:5px solid transparent;border-bottom:5px solid transparent;}
+
+/* Outcome buttons below steps in flow */
+.ocol{width:122px;flex-shrink:0;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding-top:5px;}
+.ocol-spacer{width:18px;flex-shrink:0;}
+.oflow-btn{font-size:9.5px;font-weight:700;padding:3px 4px;border-radius:5px;border:none;cursor:pointer;width:100%;text-align:center;transition:all 0.12s;line-height:1.3;}
+.oflow-btn.pos{background:rgba(22,163,74,0.1);color:#15803D;border:1px solid rgba(22,163,74,0.3);}
+.oflow-btn.neg{background:rgba(220,38,38,0.07);color:#B91C1C;border:1px solid rgba(220,38,38,0.25);}
+.oflow-btn.wait{background:rgba(234,179,8,0.1);color:#92400E;border:1px solid rgba(234,179,8,0.4);}
+.oflow-btn:hover{filter:brightness(0.88);}
+.oflow-btn.sel.pos{background:rgba(22,163,74,0.22);border-color:#16A34A;font-weight:800;}
+.oflow-btn.sel.neg{background:rgba(220,38,38,0.18);border-color:#DC2626;font-weight:800;}
+.oflow-btn.sel.wait{background:rgba(234,179,8,0.22);border-color:#CA8A04;font-weight:800;}
+
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 16px;}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:12px;color:#6B7280;}
+.legend-dot{width:10px;height:10px;border-radius:2px;display:inline-block;}
+
+/* DETAIL PANEL */
+.det-panel{background:#fff;border-radius:12px;border:1px solid rgba(28,46,94,0.1);border-left:4px solid var(--or);padding:18px;min-height:96px;}
+.det-empty{font-size:13px;color:#9CA3AF;text-align:center;padding:16px 0;display:flex;align-items:center;justify-content:center;gap:6px;}
+.det-body{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;}
+.det-left{flex:1;min-width:200px;}
+.det-right{flex:2;min-width:240px;}
+.det-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.det-circle{width:40px;height:40px;border-radius:50%;background:var(--or);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.det-circle i{font-size:20px;color:#fff;}
+.det-etapa{background:var(--or);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;}
+.det-title{font-size:15px;font-weight:700;color:var(--nv);margin-top:3px;}
+.det-badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
+.det-bgp{display:inline-flex;align-items:center;padding:2px 10px;border-radius:4px;font-size:11px;font-weight:600;background:rgba(28,46,94,0.09);color:var(--nv);}
+.det-bgs{display:inline-flex;align-items:center;padding:2px 10px;border-radius:4px;font-size:11px;font-weight:600;background:rgba(232,101,26,0.1);color:var(--or);}
+.det-bsla{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:4px;font-size:11px;font-weight:600;background:rgba(232,101,26,0.09);color:var(--or);border:1px solid rgba(232,101,26,0.25);}
+.det-obj{font-size:12px;color:#6B7280;line-height:1.55;margin-bottom:14px;font-style:italic;}
+.det-label{font-size:11px;font-weight:700;color:var(--nv);letter-spacing:0.6px;text-transform:uppercase;margin-bottom:8px;}
+.det-items{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;}
+.det-item{display:flex;align-items:flex-start;gap:5px;padding:2px 0;}
+.det-item i{font-size:13px;color:var(--or);flex-shrink:0;margin-top:2px;}
+.det-item span{font-size:12px;color:#374151;line-height:1.4;}
+.det-obs{margin-top:12px;padding:8px 12px;background:rgba(232,101,26,0.05);border-left:3px solid var(--or);}
+.det-obs p{font-size:11px;color:#92400E;margin:0;display:flex;align-items:flex-start;gap:5px;line-height:1.5;}
+.det-obs i{font-size:13px;flex-shrink:0;margin-top:1px;}
+
+/* Divulgação tabs */
+.div-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
+.div-tab{padding:4px 11px;border-radius:6px;background:#F3F4F6;border:1.5px solid transparent;font-size:11px;font-weight:600;color:#6B7280;cursor:pointer;display:flex;align-items:center;gap:4px;transition:all 0.15s;}
+.div-tab:hover{border-color:rgba(28,46,94,0.2);color:var(--nv);}
+.div-tab.act{background:var(--nv);color:#fff;border-color:var(--nv);}
+.div-tab.dif.act{background:var(--or);border-color:var(--or);}
+.div-tab-pane{display:none;}
+.div-tab-pane.show{display:flex;flex-direction:column;gap:3px;}
+.div-pane-item{display:flex;align-items:flex-start;gap:7px;padding:4px 0;font-size:12px;color:#374151;line-height:1.5;}
+.div-pane-item i{font-size:12px;color:var(--or);flex-shrink:0;margin-top:2px;}
+
+/* Outcomes section in detail panel */
+.det-outcomes{margin-top:14px;padding-top:12px;border-top:1px solid rgba(28,46,94,0.08);}
+.det-outcomes-lbl{font-size:11px;font-weight:700;color:var(--nv);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:8px;}
+.det-oc-btns{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;}
+.det-oc-btn{padding:5px 14px;border-radius:7px;border:none;cursor:pointer;font-size:12px;font-weight:700;transition:all 0.15s;display:flex;align-items:center;gap:5px;}
+.det-oc-btn.pos{background:rgba(22,163,74,0.1);color:#15803D;border:1.5px solid rgba(22,163,74,0.3);}
+.det-oc-btn.neg{background:rgba(220,38,38,0.08);color:#B91C1C;border:1.5px solid rgba(220,38,38,0.25);}
+.det-oc-btn.wait{background:rgba(234,179,8,0.1);color:#92400E;border:1.5px solid rgba(234,179,8,0.4);}
+.det-oc-btn.pos.act{background:rgba(22,163,74,0.2);border-color:#16A34A;}
+.det-oc-btn.neg.act{background:rgba(220,38,38,0.15);border-color:#DC2626;}
+.det-oc-btn.wait.act{background:rgba(234,179,8,0.2);border-color:#CA8A04;}
+
+/* Script display */
+.oc-action{font-size:12px;color:#374151;line-height:1.6;padding:8px 12px;background:#F8FAFC;border:1px solid rgba(28,46,94,0.08);border-radius:8px;margin-bottom:8px;display:flex;align-items:flex-start;gap:6px;}
+.oc-action i{color:var(--or);flex-shrink:0;margin-top:1px;font-size:13px;}
+.script-box{background:#1C2E5E;border-radius:8px;padding:12px 14px 12px;position:relative;}
+.script-label{font-size:10px;font-weight:700;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;}
+.script-text{font-size:12px;color:#E2E8F0;line-height:1.75;white-space:pre-wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding-right:70px;}
+.copy-btn{position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.8);font-size:11px;font-weight:600;padding:3px 10px;border-radius:5px;cursor:pointer;display:flex;align-items:center;gap:4px;transition:all 0.15s;white-space:nowrap;}
+.copy-btn:hover{background:rgba(255,255,255,0.2);}
+.copy-btn.ok{background:rgba(22,163,74,0.4);border-color:rgba(22,163,74,0.6);color:#fff;}
+
+.footer-note{font-size:11px;color:#9CA3AF;font-style:italic;margin-top:8px;}
+
+/* POLÍTICAS */
+.sla-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid rgba(28,46,94,0.1);margin-bottom:20px;}
+.sla-table th{background:var(--nv);color:#fff;padding:10px 14px;font-size:12px;text-align:left;}
+.sla-table td{padding:10px 14px;font-size:12px;color:#374151;border-bottom:1px solid rgba(28,46,94,0.06);}
+.sla-table tr:last-child td{border-bottom:none;}
+.sla-table tr:hover td{background:rgba(232,101,26,0.03);}
+.sla-val{font-weight:700;color:var(--or);}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.info-card{background:#fff;border-radius:10px;border:1px solid rgba(28,46,94,0.1);padding:16px;}
+.info-card-hdr{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(28,46,94,0.08);}
+.info-card-hdr i{font-size:18px;color:var(--or);}
+.info-card-hdr span{font-size:13px;font-weight:700;color:var(--nv);}
+.info-list{list-style:none;}
+.info-list li{display:flex;align-items:flex-start;gap:7px;padding:5px 0;font-size:12px;color:#374151;line-height:1.4;border-bottom:1px solid rgba(28,46,94,0.04);}
+.info-list li:last-child{border-bottom:none;}
+.info-list li i{font-size:12px;color:rgba(28,46,94,0.4);flex-shrink:0;margin-top:2px;}
+
+/* AVALIAÇÃO TÉCNICA */
+.prat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.prat-card{border-radius:8px;border:1px solid rgba(28,46,94,0.1);overflow:hidden;}
+.prat-card-hdr{padding:9px 12px;display:flex;align-items:center;gap:7px;}
+.prat-card-hdr.office{background:var(--nv);}
+.prat-card-hdr.ops{background:var(--or);}
+.prat-card-hdr i{font-size:15px;color:#fff;}
+.prat-card-hdr span{font-size:12px;font-weight:700;color:#fff;}
+.prat-card-body{padding:10px 12px;}
+.prat-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;background:rgba(28,46,94,0.08);color:var(--nv);margin-bottom:7px;letter-spacing:0.3px;}
+.prat-card-body p{font-size:12px;color:#374151;line-height:1.65;}
+.prat-card-body strong{color:var(--nv);}
+.prat-crit-title{font-size:10px;font-weight:700;color:var(--nv);margin:10px 0 5px;text-transform:uppercase;letter-spacing:0.5px;}
+.prat-criteria{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1px 8px;}
+.prat-criteria li{font-size:11px;color:#374151;display:flex;align-items:center;gap:5px;padding:2px 0;}
+.prat-criteria li::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--or);flex-shrink:0;}
+@media(max-width:700px){.prat-grid{grid-template-columns:1fr;}}
+
+/* REFERÊNCIAS PROFISSIONAIS */
+.ref-top{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;margin-bottom:12px;}
+.ref-sec-hdr{font-size:11px;font-weight:700;color:var(--nv);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;display:flex;align-items:center;gap:5px;}
+.ref-sec-hdr i{color:var(--or);font-size:13px;}
+.ref-p{font-size:12px;color:#374151;line-height:1.65;}
+.ref-bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.ref-mini-card{background:#F8FAFC;border-radius:8px;border:1px solid rgba(28,46,94,0.08);padding:10px 12px;}
+.ref-mini-card.warn{background:rgba(234,179,8,0.04);border-color:rgba(234,179,8,0.35);}
+.ref-mini-card.warn .ref-sec-hdr{color:#92400E;}
+.ref-mini-card.warn .ref-sec-hdr i{color:#B45309;}
+.ref-list{list-style:none;display:flex;flex-direction:column;gap:2px;}
+.ref-list li{font-size:11px;color:#374151;line-height:1.45;display:flex;align-items:flex-start;gap:6px;padding:2px 0;}
+.ref-list li::before{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--or);flex-shrink:0;margin-top:5px;}
+.ref-mini-card.warn .ref-list li::before{background:#CA8A04;}
+.ref-note{font-size:10.5px;color:#6B7280;margin-top:8px;padding-top:6px;border-top:1px solid rgba(28,46,94,0.07);line-height:1.45;display:flex;align-items:flex-start;gap:4px;}
+.ref-note i{flex-shrink:0;margin-top:1px;font-size:12px;}
+@media(max-width:800px){.ref-top{grid-template-columns:1fr;}.ref-bottom{grid-template-columns:1fr;}}
+
+/* LINKS DE APOIO */
+.det-links{margin-top:12px;padding-top:10px;border-top:1px solid rgba(28,46,94,0.08);}
+.det-links-lbl{font-size:11px;font-weight:700;color:var(--nv);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:5px;}
+.det-links-lbl i{font-size:13px;color:var(--or);}
+.det-link-item{display:flex;align-items:center;gap:7px;padding:7px 11px;background:rgba(232,101,26,0.05);border:1px solid rgba(232,101,26,0.2);border-radius:7px;margin-bottom:5px;text-decoration:none;transition:all 0.15s;}
+.det-link-item:hover{background:rgba(232,101,26,0.12);border-color:var(--or);}
+.det-link-item i{font-size:14px;color:var(--or);flex-shrink:0;}
+.det-link-item span{font-size:12px;color:var(--nv);font-weight:500;}
+
+/* PRÉ-ITENS (Sólides RH etc) */
+.pre-items-wrap{margin-bottom:14px;}
+.pre-items-title{font-size:11px;font-weight:700;color:var(--nv);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px;}
+.pre-items{display:flex;flex-direction:column;gap:2px;padding:9px 12px;background:rgba(28,46,94,0.04);border-radius:8px;border-left:3px solid var(--nv);}
+.pre-item{display:flex;align-items:flex-start;gap:6px;font-size:12px;color:#374151;line-height:1.5;padding:2px 0;}
+.pre-item i{font-size:12px;color:var(--nv);flex-shrink:0;margin-top:2px;}
+
+/* MÚLTIPLOS SCRIPTS */
+.script-group{display:flex;flex-direction:column;gap:8px;}
+.script-sub-label{font-size:10px;font-weight:700;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+
+/* ADMISSÃO */
+.adm-intro{font-size:12px;color:#374151;line-height:1.65;padding:8px 12px;background:#F8FAFC;border-radius:7px;border-left:3px solid var(--or);margin-bottom:10px;}
+.adm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.adm-right{display:flex;flex-direction:column;gap:8px;}
+.adm-card{border-radius:8px;border:1px solid rgba(28,46,94,0.1);overflow:hidden;}
+.adm-card-hdr{padding:7px 11px;display:flex;align-items:center;gap:6px;background:var(--nv);font-size:11px;font-weight:700;color:#fff;}
+.adm-card-hdr i{font-size:13px;color:#fff;}
+.adm-list{list-style:none;padding:8px 11px;display:flex;flex-direction:column;gap:2px;}
+.adm-list li{font-size:11px;color:#374151;display:flex;align-items:flex-start;gap:6px;padding:2px 0;line-height:1.4;}
+.adm-list li::before{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--or);flex-shrink:0;margin-top:5px;}
+@media(max-width:700px){.adm-grid{grid-template-columns:1fr;}}
+
+/* ASO */
+.aso-section{margin-top:14px;border:1px solid rgba(28,46,94,0.12);border-radius:10px;overflow:hidden;}
+.aso-hdr{padding:9px 14px;background:var(--nv);display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#fff;}
+.aso-hdr i{font-size:15px;}
+.aso-sla{margin-left:auto;background:rgba(255,255,255,0.15);padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;letter-spacing:0.3px;}
+.aso-body{padding:12px 14px;display:flex;flex-direction:column;gap:10px;}
+.aso-step{padding:10px 12px;background:#F8FAFC;border-radius:8px;border:1px solid rgba(28,46,94,0.07);}
+.aso-step-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.aso-step-num{width:20px;height:20px;border-radius:50%;background:var(--or);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.aso-step-title{font-size:12px;font-weight:700;color:var(--nv);}
+.aso-step-desc{font-size:12px;color:#374151;line-height:1.6;margin-bottom:8px;}
+.aso-city-label{font-size:10px;font-weight:700;color:var(--nv);text-transform:uppercase;letter-spacing:0.4px;display:block;margin-bottom:5px;}
+.aso-city-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;}
+.aso-chip{font-size:11px;padding:2px 9px;border-radius:4px;background:rgba(28,46,94,0.09);color:var(--nv);font-weight:600;}
+.aso-exceptions{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;}
+.aso-exc-item{display:flex;align-items:flex-start;gap:6px;font-size:11px;color:#374151;line-height:1.5;padding:4px 8px;background:rgba(234,179,8,0.06);border-left:2px solid rgba(202,138,4,0.4);border-radius:2px;}
+.aso-exc-item i{font-size:12px;color:#B45309;flex-shrink:0;margin-top:1px;}
+
+/* FOOTER */
+.page-footer{text-align:center;padding:24px 0;font-size:12px;color:#9CA3AF;margin-top:32px;border-top:1px solid rgba(28,46,94,0.1);}
+
+@media(max-width:600px){
+  .det-items{grid-template-columns:1fr;}
+  .det-body{flex-direction:column;}
+  .hero{padding:20px;}
+  .hero h1{font-size:18px;}
+  .resp-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#visao"><i class="ti ti-info-circle"></i>Visão geral</a>
+  <a href="#responsabilidades"><i class="ti ti-user-check"></i>Responsabilidades</a>
+  <a href="#fluxo"><i class="ti ti-git-branch"></i>Fluxo interativo</a>
+  <a href="#politicas"><i class="ti ti-file-text"></i>Políticas</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-logo"><i class="ti ti-home"></i></div>
+  <div>
+    <h1>Manual de Recrutamento e Seleção</h1>
+    <p>Carpediem Homes · Guia completo do processo seletivo · Uso interno</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- VISÃO GERAL -->
+  <section id="visao">
+    <div class="sec-title"><i class="ti ti-info-circle"></i>Visão geral</div>
+
+    <div class="apres">
+      <p>Este manual tem como objetivo padronizar os processos de Recrutamento e Seleção da Carpediem Homes, garantindo que todas as contratações sejam conduzidas de forma estruturada, imparcial, estratégica e alinhada à cultura organizacional.</p>
+      <p>O documento estabelece diretrizes para atração, avaliação, seleção e contratação de profissionais, servindo como referência para todos os integrantes da área de Gestão de Pessoas e gestores participantes dos processos seletivos.</p>
+      <p>A adoção deste manual busca aumentar a qualidade das contratações, reduzir índices de rotatividade, fortalecer a experiência dos candidatos e assegurar critérios uniformes de avaliação.</p>
+    </div>
+
+    <div class="sub-title">Objetivos do processo</div>
+    <div class="obj-grid">
+      <div class="obj-item"><span class="obj-num">1</span><span class="obj-text">Atrair profissionais alinhados à cultura organizacional</span></div>
+      <div class="obj-item"><span class="obj-num">2</span><span class="obj-text">Garantir a seleção dos candidatos mais aderentes ao cargo</span></div>
+      <div class="obj-item"><span class="obj-num">3</span><span class="obj-text">Reduzir desligamentos precoces</span></div>
+      <div class="obj-item"><span class="obj-num">4</span><span class="obj-text">Melhorar o desempenho das equipes</span></div>
+      <div class="obj-item"><span class="obj-num">5</span><span class="obj-text">Fortalecer a marca empregadora</span></div>
+      <div class="obj-item"><span class="obj-num">6</span><span class="obj-text">Garantir tratamento ético e respeitoso aos candidatos</span></div>
+      <div class="obj-item"><span class="obj-num">7</span><span class="obj-text">Padronizar a tomada de decisão durante os processos seletivos</span></div>
+    </div>
+
+    <div class="sub-title">Princípios norteadores</div>
+    <div class="princ-grid">
+      <div class="princ-card">
+        <div class="princ-title">Transparência</div>
+        <div class="princ-desc">As informações compartilhadas com os candidatos devem refletir fielmente a realidade da vaga.</div>
+      </div>
+      <div class="princ-card">
+        <div class="princ-title">Respeito</div>
+        <div class="princ-desc">Todos os candidatos devem receber tratamento profissional, independentemente do resultado do processo.</div>
+      </div>
+      <div class="princ-card">
+        <div class="princ-title">Imparcialidade</div>
+        <div class="princ-desc">As decisões devem ser baseadas em competências, experiências e aderência ao cargo — nunca em critérios subjetivos.</div>
+      </div>
+      <div class="princ-card">
+        <div class="princ-title">Meritocracia</div>
+        <div class="princ-desc">A aprovação deverá ocorrer com base em critérios objetivos de aderência técnica, comportamental e cultural exigida para a função.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESPONSABILIDADES -->
+  <section id="responsabilidades">
+    <div class="sec-title"><i class="ti ti-user-check"></i>Papéis e responsabilidades</div>
+    <div class="resp-grid">
+      <div class="resp-card">
+        <div class="resp-header gp"><i class="ti ti-building"></i><span>Gestão de Pessoas (GP)</span></div>
+        <ul class="resp-list">
+          <li><i class="ti ti-point"></i>Abrir e divulgar vagas</li>
+          <li><i class="ti ti-point"></i>Conduzir o processo seletivo do início ao fim</li>
+          <li><i class="ti ti-point"></i>Manter o gestor da vaga ciente do andamento</li>
+          <li><i class="ti ti-point"></i>Realizar triagem dos melhores currículos/candidatos</li>
+          <li><i class="ti ti-point"></i>Conduzir entrevistas comportamentais e técnicas</li>
+          <li><i class="ti ti-point"></i>Conduzir ou articular as etapas práticas (estudos de caso ou diárias teste)</li>
+          <li><i class="ti ti-point"></i>Verificar disponibilidade dos candidatos para participar do processo e assumir a vaga</li>
+        </ul>
+      </div>
+      <div class="resp-card">
+        <div class="resp-header gs"><i class="ti ti-briefcase"></i><span>Gestor Solicitante (GS)</span></div>
+        <ul class="resp-list">
+          <li><i class="ti ti-point"></i>Solicitar abertura da vaga no Jestor</li>
+          <li><i class="ti ti-point"></i>Definir requisitos técnicos da posição</li>
+          <li><i class="ti ti-point"></i>Validar candidatos finalistas</li>
+          <li><i class="ti ti-point"></i>Participar da etapa prática (estudo de caso ou diária teste)</li>
+          <li><i class="ti ti-point"></i>Apoiar a integração do novo colaborador</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLUXO -->
+  <section id="fluxo">
+    <div class="sec-title"><i class="ti ti-git-branch"></i>Fluxo interativo — 10 etapas</div>
+
+    <div class="sla-row">
+      <span class="sla-chip"><i class="ti ti-calendar"></i>Divulgação em até 24h</span>
+      <span class="sla-chip"><i class="ti ti-clock"></i>Entrevistas até 10 dias</span>
+      <span class="sla-chip"><i class="ti ti-clock"></i>Feedback até 3 dias</span>
+      <span class="sla-chip"><i class="ti ti-send"></i>Proposta até 2 dias</span>
+      <span class="sla-chip sla-total"><i class="ti ti-flag"></i>Total 30 dias</span>
+    </div>
+
+    <p class="flow-hint"><i class="ti ti-hand-click"></i>Clique em uma etapa para ver os detalhes completos · role para ver todas as etapas</p>
+
+    <div class="flow-outer">
+      <div id="fc-flow" class="flow-inner"></div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:rgba(28,46,94,0.09)"></span>GP = Gestão de Pessoas</div>
+      <div class="legend-item"><span class="legend-dot" style="background:rgba(232,101,26,0.12)"></span>GS = Gestor Solicitante</div>
+      <div class="legend-item"><span class="legend-dot" style="background:rgba(22,163,74,0.15);border:1px solid rgba(22,163,74,0.3)"></span>Aprovado / Aderente / Qualificado</div>
+      <div class="legend-item"><span class="legend-dot" style="background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.3)"></span>Não aprovado / Não aderente</div>
+    </div>
+
+    <div id="fc-det" class="det-panel">
+      <p class="det-empty"><i class="ti ti-hand-click"></i>Clique em uma etapa para ver os detalhes</p>
+    </div>
+  </section>
+
+  <!-- POLÍTICAS -->
+  <section id="politicas">
+    <div class="sec-title"><i class="ti ti-file-text"></i>Políticas e informações adicionais</div>
+
+    <div class="sub-title">SLA do processo seletivo</div>
+    <table class="sla-table">
+      <thead><tr><th>Marco</th><th>Prazo (dias úteis)</th></tr></thead>
+      <tbody>
+        <tr><td>Abertura e divulgação da vaga</td><td class="sla-val">até 24h após a solicitação</td></tr>
+        <tr><td>Início das entrevistas</td><td class="sla-val">até 10 dias após abertura da vaga</td></tr>
+        <tr><td>Feedback após entrevista ou atividade prática</td><td class="sla-val">até 3 dias úteis</td></tr>
+        <tr><td>Envio da proposta</td><td class="sla-val">até 2 dias após a aprovação</td></tr>
+        <tr><td>Conclusão total (até a admissão)</td><td class="sla-val">até 30 dias</td></tr>
+      </tbody>
+    </table>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-hdr"><i class="ti ti-message-dots"></i><span>Política de feedback ao candidato</span></div>
+        <ul class="info-list">
+          <li><i class="ti ti-check"></i>Todos os candidatos entrevistados devem receber retorno sobre o resultado do processo</li>
+          <li><i class="ti ti-check"></i>O retorno pode ocorrer por WhatsApp ou telefone</li>
+          <li><i class="ti ti-check"></i>Prazo máximo: 3 dias úteis após a entrevista ou atividade prática</li>
+          <li><i class="ti ti-check"></i>Se não houver decisão no prazo, o candidato deve ser contatado informando que o processo segue em andamento</li>
+          <li><i class="ti ti-check"></i>Para candidatos eliminados em fases iniciais, aplica-se retorno genérico — não é obrigatório fornecer feedback detalhado</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <div class="info-card-hdr"><i class="ti ti-shield"></i><span>LGPD — Lei nº 13.709/2018</span></div>
+        <ul class="info-list">
+          <li><i class="ti ti-check"></i>Dados coletados utilizados exclusivamente para fins de recrutamento e seleção</li>
+          <li><i class="ti ti-check"></i>Acesso restrito aos envolvidos no processo</li>
+          <li><i class="ti ti-check"></i>Armazenados conforme as políticas internas de retenção de dados</li>
+          <li><i class="ti ti-check"></i>Podem ser excluídos mediante solicitação do titular, quando aplicável</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <div class="info-card-hdr"><i class="ti ti-alert-circle"></i><span>Informações gerais</span></div>
+        <ul class="info-list">
+          <li><i class="ti ti-check"></i>Todos os envolvidos nos processos seletivos devem seguir as diretrizes deste manual</li>
+          <li><i class="ti ti-check"></i>Situações não previstas serão avaliadas pela liderança de Gestão de Pessoas</li>
+          <li><i class="ti ti-check"></i>Nenhuma etapa pode ser suprimida sem aprovação da liderança de GP</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer">Manual de Recrutamento e Seleção · Carpediem Homes · Uso interno</div>
+
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const S = [
+  {
+    id:1, t:'Abertura da vaga', ic:'ti-file-plus', r:['GS','GP'], sla:'Divulgar em 24h',
+    obj:'Formalizar a necessidade de contratação via chamado no Jestor.',
+    it:['Gestor solicita abertura via chamado no Jestor','Definir motivo e quantidade de vagas','Definir salário, benefícios e jornada','Definir modalidade de trabalho (presencial/híbrido/remoto)','Mapear competências técnicas exigidas','Mapear competências comportamentais exigidas','Estipular prazo esperado de contratação','Se substituição: analisar histórico da posição para identificar causas de turnover'],
+    obs:'A liderança do líder muitas vezes significa alguém da diretoria. Nenhuma etapa pode ser suprimida sem aprovação da liderança de GP.',
+    links:[
+      {label:'Abrir chamado de Gente & Gestão no Jestor', url:'https://share.jestor.fun/carpediemhomes/a3c2edf8c2bc0a60d1729bbbd8101d8a', ic:'ti-external-link'}
+    ]
+  },
+  {
+    id:2, t:'Divulgação', ic:'ti-speakerphone', r:['GP'], sla:'Início em 24h',
+    obj:'Atrair candidatos qualificados dentro do prazo esperado de contratação.',
+    preItems:[
+      'Verificar se existe processo seletivo anterior encerrado para esta vaga — se sim, duplicar; se não, criar do zero seguindo o modelo das vagas anteriores',
+      'Atentar à quantidade de créditos disponíveis por vaga (alguns processos podem ser abertos 1 vez para mais de uma vaga)',
+      'Verificar se há currículos aproveitáveis em vagas fechadas anteriormente',
+      'Avaliar se a vaga exige cards para publicação em redes sociais — se sim, acionar o Marketing'
+    ],
+    divGroups:[
+      {
+        key:'h24', label:'Primeiras 24h', ic:'ti-clock',
+        items:['Publicar no portal oficial de recrutamento da Carpediem Homes','Publicar a oportunidade no LinkedIn Corporativo','Elaborar material padrão de divulgação da vaga (texto e arte)','Compartilhar a oportunidade no grupo de líderes da empresa','Incentivar líderes e colaboradores a divulgarem a vaga em suas redes e contatos profissionais']
+      },
+      {
+        key:'sem', label:'Semanal', ic:'ti-calendar-repeat',
+        items:['Atualizar o mural de vagas do LinkedIn','Compartilhar as oportunidades em aberto nos canais internos de comunicação','Consultar o banco de talentos interno para identificação de candidatos aderentes ao perfil']
+      },
+      {
+        key:'men', label:'Mensal', ic:'ti-calendar',
+        items:['Publicações nos stories do Instagram institucional','Publicações nos stories dos canais internos da empresa','Reforço das campanhas de atração de talentos em redes sociais']
+      },
+      {
+        key:'dif', label:'Vagas difíceis (+2 sem.)', ic:'ti-alert-triangle',
+        items:['Divulgação junto ao SINE da região','Divulgação em grupos locais de emprego','Publicação em comunidades profissionais específicas','Busca ativa de candidatos por meio do LinkedIn','Contato com universidades, cursos técnicos e instituições parceiras','Avaliação de campanhas patrocinadas em redes sociais']
+      }
+    ]
+  },
+  {
+    id:3, t:'Triagem curricular', ic:'ti-file-search', r:['GP'], sla:null,
+    obj:'Identificar candidatos com aderência mínima aos requisitos da posição.',
+    it:['Avaliar formação acadêmica','Verificar experiência profissional relevante','Checar conhecimentos específicos exigidos','Analisar estabilidade profissional (histórico de tempo nas empresas)','Verificar evolução de carreira','Checar localidade em relação à vaga','Verificar disponibilidade do candidato','Registrar observações no sistema para rastreabilidade'],
+    obs:null,
+    outcomes:{
+      pos:{label:'Aderente', action:'Seguir com o candidato para a próxima etapa: Primeiro Contato.', script:null},
+      neg:{label:'Não aderente', action:'Enviar feedback ao candidato informando que não seguirá no processo seletivo desta vaga.',
+        script:`Olá, [NOME DO CANDIDATO]!
+Esperamos que você esteja bem.
+
+Agradecemos por dedicar seu tempo para participar do processo seletivo da vaga de [NOME DA VAGA] na Carpediem Homes.
+
+Após avaliarmos cuidadosamente as candidaturas, optamos por seguir com outros perfis para a próxima etapa desta seleção. Sabemos que participar de um processo seletivo exige disponibilidade e interesse, por isso agradecemos pela confiança em nossa empresa.
+
+Gostaríamos de incentivar você a acompanhar nosso portal de vagas. Novas oportunidades são divulgadas com frequência e esperamos poder contar com sua candidatura em futuras seleções.
+
+Desejamos muito sucesso na sua trajetória profissional!
+
+Atenciosamente,
+Time de Gestão de Pessoas
+Carpediem Homes`
+      }
+    }
+  },
+  {
+    id:4, t:'Primeiro contato', ic:'ti-phone', r:['GP'], sla:null,
+    obj:'Validar informações essenciais e confirmar o real interesse antes da entrevista.',
+    it:['Confirmar interesse real na vaga','Verificar situação de emprego atual','Checar disponibilidade para participar do processo seletivo','Alinhar expectativa salarial','Verificar formato de trabalho pretendido','Checar prazo disponível para início','Confirmar pré-requisitos inegociáveis (ex: habilitação CNH para Agente de Vistoria)','Apresentar informações gerais sobre a posição e a empresa'],
+    obs:'Análise crítica do real interesse do candidato pela vaga e pela participação no processo seletivo.',
+    outcomes:{
+      pos:{label:'Qualificado', action:'Seguir com o agendamento da entrevista, deixando claro data, horário, local e formato.',
+        scripts:[
+          {label:'Convite inicial (1ª abordagem)',
+           text:`Olá, [NOME DO CANDIDATO]! Tudo bem?
+
+Me chamo [SEU NOME] e faço parte do time de Gente & Gestão da Carpediem Homes. Recebemos a sua candidatura para a vaga de [NOME DA VAGA]. Caso tenha interesse em seguir no processo, ficarei feliz em te convidar para uma entrevista online.
+
+Link da vaga: [LINK DA VAGA]
+
+Aguardo sua confirmação! 😊
+
+Atenciosamente,
+[SEU NOME] — Gente & Gestão`},
+          {label:'Confirmação do agendamento',
+           text:`Analisamos seu perfil e gostaríamos de dar continuidade ao seu processo seletivo para a vaga de [NOME DA VAGA].
+
+Sua entrevista está agendada conforme abaixo:
+
+📅 Data:
+🕐 Horário:
+📍 Local/Formato:
+
+Caso tenha algum imprevisto, é só nos avisar para reagendarmos.
+
+Nos vemos em breve! 😊`}
+        ]
+      },
+      neg:{label:'Não qualificado', action:'Candidato não possui algum pré-requisito da vaga ou apresentou comportamento incompatível ao desejado. Agradecer e informar que seguiremos com outros perfis.',
+        script:`Obrigado pelo seu interesse na vaga e pelo retorno.
+
+Neste momento, vamos seguir com outros perfis para esta oportunidade. De toda forma, agradecemos por participar do nosso processo e desejamos sucesso na sua trajetória profissional!
+
+Esperamos encontrar você em futuras oportunidades na Carpediem Homes. 😊`
+      }
+    }
+  },
+  {
+    id:5, t:'Entrevista mista', ic:'ti-message-circle', r:['GP','GS*'], sla:'Início ≤ 10 dias',
+    obj:'Avaliar perfil técnico, trajetória profissional e competências comportamentais.',
+    it:['Acolhimento e quebra-gelo para criar ambiente seguro','Fase técnica: linha do tempo de experiências e formação','Explorar principais desafios e destaques de cada momento','Entrevista comportamental obrigatória para todos os cargos','Condução via metodologia baseada em competências do cargo/função','Há um roteiro estruturado para cada cargo/função a ser seguido','As perguntas devem explorar situações reais vivenciadas pelo candidato','Online: Google Meet — gravar na íntegra e salvar na pasta da vaga','Presencial: gravar com dispositivo Plaud Note','Enviar cronograma ao líder da vaga (participação opcional — não adaptar agenda)','Relatório/resumo obrigatório após cada entrevista realizada'],
+    obs:'Geralmente as entrevistas são feitas online. Feedback em até 3 dias úteis. Se ainda não houver decisão no prazo, contatar o candidato mesmo assim, informando que o processo segue em andamento.',
+    links:[
+      {label:'Reservar sala para entrevista', url:'https://carpediemhomes.jestor.fun/app/ek7tdz4zlej3xm9rdn83t', ic:'ti-calendar'}
+    ],
+    outcomes:{
+      pos:{label:'Aprovado', action:'Candidato aprovado — seguir para as próximas fases do processo seletivo.',
+        script:`Olá, [NOME DO CANDIDATO]! Tudo bem?
+
+Temos uma boa notícia 😊
+
+Seu perfil foi aprovado na etapa de entrevista para a vaga de [NOME DA VAGA] e você seguirá para as próximas fases do nosso processo seletivo.
+
+Em breve, entraremos em contato com as próximas orientações e detalhes dos próximos passos.
+
+Qualquer dúvida, estamos à disposição!`
+      },
+      wait:{label:'Em andamento', action:'Processo ainda sem definição final dentro do prazo. Contatar o candidato informando que o processo segue em andamento e que o retorno definitivo será feito assim que possível.',
+        script:`Olá, [NOME DO CANDIDATO]! Tudo bem?
+
+Passando para te atualizar sobre o processo seletivo da vaga de [NOME DA VAGA].
+
+Ainda estamos em fase de alinhamento interno para definição dos próximos passos, mas queremos te garantir que seu processo segue em andamento.
+
+Assim que tivermos uma definição, entraremos em contato com você, ok?
+
+Obrigado pela sua paciência e interesse na Carpediem Homes!`
+      },
+      neg:{label:'Não aprovado', action:'Candidato não aprovado. Retorno obrigatório em até 3 dias úteis após a entrevista.',
+        script:`Olá, [NOME DO CANDIDATO]. Tudo bem?
+
+Agradecemos novamente pela sua participação na entrevista para a vaga de [NOME DA VAGA] e pelo tempo dedicado ao nosso processo.
+
+Neste momento, após a etapa de entrevistas, optamos por seguir com outros perfis.
+
+Agradecemos seu interesse na Carpediem Homes e desejamos muito sucesso na sua trajetória profissional! Esperamos nos reencontrar em futuras oportunidades 😊`
+      }
+    }
+  },
+  {
+    id:6, t:'Avaliação técnica', ic:'ti-tool', r:['GP','GS'], sla:'Feedback ≤ 3 dias',
+    obj:'Avaliar a aplicação prática das competências técnicas exigidas para a função.',
+    richContent:`<div class="prat-grid">
+  <div class="prat-card">
+    <div class="prat-card-hdr office"><i class="ti ti-building-skyscraper"></i><span>Funções de Escritório</span></div>
+    <div class="prat-card-body">
+      <div class="prat-badge">Estudo de Caso</div>
+      <p>O estudo de caso é enviado ao candidato com 24h de antecedência, com um horário limite definido para o envio da apresentação. Os modelos são pré-definidos conforme o setor e a função a ser avaliada.</p>
+    </div>
+  </div>
+  <div class="prat-card">
+    <div class="prat-card-hdr ops"><i class="ti ti-hard-hat"></i><span>Funções Operacionais</span></div>
+    <div class="prat-card-body">
+      <div class="prat-badge">Diária Teste</div>
+      <p>Combinada com o líder local, que receberá o candidato para a realização prática de uma demanda. O candidato recebe um valor por diária trabalhada, que já inclui transporte e alimentação. Devem ser explicitados ao candidato: <strong>dia, horário, local, valor e data de pagamento</strong>.</p>
+      <div class="prat-crit-title">Critérios avaliados pelo líder acompanhante</div>
+      <ul class="prat-criteria">
+        <li>Qualidade da execução</li><li>Organização</li>
+        <li>Comunicação</li><li>Relacionamento interpessoal</li>
+        <li>Aderência aos procedimentos</li><li>Postura profissional</li>
+        <li>Pontualidade</li>
+      </ul>
+    </div>
+  </div>
+</div>`,
+    obs:'Sempre enviar o PDF com as orientações do case e garantir que a pessoa entendeu que precisa montar uma apresentação. Os critérios de avaliação da diária teste devem ser enviados previamente ao líder. Após a diária teste, confirmar com o líder se tudo foi feito conforme esperado e solicitar o pagamento ao financeiro — todos recebem pagamento, aprovados ou reprovados.',
+    outcomes:{
+      inv:{label:'Convidar para Case', action:'Enviar convite para o candidato com as instruções do case e o PDF em anexo.',
+        scripts:[
+          {label:'Convite para estudo de caso',
+           text:`Oi, [NOME DO CANDIDATO]! Tudo bem?
+
+Ficamos felizes em te informar que você avançou para a próxima etapa do nosso processo seletivo para a vaga de [NOME DA VAGA] na Carpediem Homes! 🏡
+
+Nesta fase, você está convidadx a apresentar a resolução de um case prático, o qual nos ajudará a conhecer melhor suas ideias e habilidades. Segue em anexo o PDF com todas as instruções — qualquer dúvida, é só me chamar!
+
+📋 Formato: [FORMATO]
+📅 Data: [DATA]
+⏰ Horário: [HORÁRIO]
+📍 Local: [LOCAL] (caso seja presencial)
+
+Você deverá elaborar uma apresentação ou material de apoio e enviá-lo para [EMAIL]@carpediemhomes.com.br ou nesse WhatsApp até às 08h.
+
+Aguardo sua confirmação! 😊`}
+        ]
+      },
+      inv2:{label:'Convidar para Diária Teste', action:'Enviar convite para a diária teste com todas as orientações (valor, vestimenta, refeição, horário e endereço).',
+        scripts:[
+          {label:'Convite para diária teste',
+           text:`Olá, [NOME DO CANDIDATO]! Tudo bem?
+
+Ficamos felizes em te informar que você avançou para a próxima etapa do nosso processo seletivo para a vaga de [NOME DA VAGA] na Carpediem Homes! 🏡
+
+Gostaríamos de te convidar para a segunda fase, que é um dia teste na função.
+
+Observações importantes:
+• Para o dia teste, pagamos a diária no valor de R$ 140,00, que será efetuada em até dois dias úteis após conclusão do teste.
+• Pedimos que venha com roupas leves (compostas) e tênis para maior conforto durante a atividade.
+• Não fornecemos almoço. Por favor, traga sua refeição ou o valor para comprar.
+
+Detalhes:
+📅 [DATA] ([DIA DA SEMANA])
+⏰ 08:30
+📍 Endereço: [ENDEREÇO]
+
+Você pode confirmar a sua presença, por gentileza?
+
+Ficamos no aguardo! 😊`}
+        ]
+      },
+      pos:{label:'Aprovado', action:'Candidato aprovado na etapa prática. Seguir para Referências Profissionais e Tomada de Decisão.', script:null},
+      neg:{label:'Não aprovado', action:'Candidato não aprovado na etapa prática. Retorno obrigatório em até 3 dias úteis.', script:null}
+    }
+  },
+  {
+    id:7, t:'Referências profissionais', ic:'ti-users', r:['GP'], sla:null,
+    obj:'Validar percepções, compreender o histórico profissional e obter informações que contribuam para uma tomada de decisão mais segura, consistente e assertiva.',
+    richLabel:'Condução da consulta',
+    richContent:`<div class="ref-top">
+  <div>
+    <div class="ref-sec-hdr"><i class="ti ti-shield-check"></i>Princípios da consulta</div>
+    <p class="ref-p">A consulta deve ser conduzida de forma ética, respeitosa e transparente, preservando a imagem do candidato e da empresa consultada. Apresente-se adequadamente, explique o motivo do contato e crie um ambiente de confiança — a conversa não deve ter caráter investigativo ou acusatório. Sempre que possível, use perguntas abertas para que a pessoa desenvolva suas respostas sem induções.</p>
+  </div>
+  <div>
+    <div class="ref-sec-hdr"><i class="ti ti-message-circle"></i>Script de abertura</div>
+    <div class="script-box">
+      <div class="script-label">Sugestão de abordagem</div>
+      <pre class="script-text">"Olá, tudo bem? Meu nome é [SEU NOME] e faço parte do Setor de Gestão de Pessoas da Carpediem Homes. O(a) [NOME DO CANDIDATO] está participando de um processo seletivo conosco e identificamos em seu currículo uma experiência profissional anterior junto à sua empresa. Gostaria de conversar brevemente para compreender melhor como foi essa experiência profissional. Fique à vontade para compartilhar apenas aquilo que considerar apropriado."</pre>
+      <button class="copy-btn" onclick="copyRefScript(this)"><i class="ti ti-copy"></i>Copiar</button>
+    </div>
+  </div>
+</div>
+<div class="ref-bottom">
+  <div class="ref-mini-card">
+    <div class="ref-sec-hdr"><i class="ti ti-list-search"></i>Temas a explorar</div>
+    <ul class="ref-list">
+      <li><strong>Contexto</strong> — cargo, tempo de convivência e responsabilidades</li>
+      <li><strong>Relacionamento</strong> — com colegas, clientes e lideranças; como lidava com conflitos, mudanças e pressão</li>
+      <li><strong>Entregas</strong> — confiabilidade, cumprimento de prazos, senso de dono e comprometimento com resultados</li>
+      <li><strong>Desenvolvimento</strong> — como reagia a feedbacks e orientações</li>
+      <li><strong>Encerramento</strong> — como ocorreu o desligamento? Contrataria ou trabalharia novamente?</li>
+    </ul>
+  </div>
+  <div class="ref-mini-card warn">
+    <div class="ref-sec-hdr"><i class="ti ti-alert-triangle"></i>Sinais de atenção</div>
+    <ul class="ref-list">
+      <li>Inconsistências relevantes entre o relato do candidato e as referências obtidas</li>
+      <li>Relatos recorrentes de dificuldades comportamentais</li>
+      <li>Problemas frequentes de ética, responsabilidade ou relacionamento interpessoal</li>
+      <li>Dificuldade em receber feedbacks ou assumir responsabilidades</li>
+      <li>Histórico recorrente de conflitos com equipes ou lideranças</li>
+    </ul>
+    <p class="ref-note"><i class="ti ti-info-circle"></i>Um ponto isolado não deve determinar a reprovação — analisar o conjunto de evidências de todo o processo.</p>
+  </div>
+  <div class="ref-mini-card">
+    <div class="ref-sec-hdr"><i class="ti ti-pencil"></i>O que registrar</div>
+    <ul class="ref-list">
+      <li>Nome da pessoa consultada</li>
+      <li>Empresa e cargo</li>
+      <li>Relação profissional com o candidato</li>
+      <li>Data do contato</li>
+      <li>Principais percepções positivas</li>
+      <li>Principais pontos de atenção</li>
+      <li>Conclusão da consulta</li>
+    </ul>
+    <p class="ref-note"><i class="ti ti-info-circle"></i>Registro objetivo, baseado em fatos relatados. Sem julgamentos pessoais ou interpretações subjetivas.</p>
+  </div>
+</div>`,
+    obs:'Etapa complementar — nunca usar como único fator de aprovação ou reprovação. A análise deve considerar o conjunto de evidências coletadas em todo o processo seletivo.'
+  },
+  {
+    id:8, t:'Tomada de decisão', ic:'ti-scale', r:['GP','GS'], sla:null,
+    obj:'Consolidar todas as informações do processo para identificar o candidato com maior potencial de sucesso.',
+    it:['Analisar aderência aos requisitos técnicos da vaga','Avaliar histórico profissional e trajetória de carreira','Considerar competências comportamentais avaliadas na entrevista','Verificar alinhamento cultural com a Carpediem Homes','Ponderar resultado da etapa prática (case ou diária teste)','Considerar as referências profissionais coletadas','Avaliar o interesse demonstrado durante todo o processo','Verificar disponibilidade e aderência às condições da vaga'],
+    obs:'A decisão não deve basear-se em critério isolado. Toda decisão final deve ser registrada no sistema para rastreabilidade. Prazo de até uma semana para retorno aos candidatos, principalmente o retorno negativo.',
+    outcomes:{
+      pos:{label:'Selecionado', action:'Candidato selecionado. GP apresenta proposta formal em até 2 dias úteis.',
+        scripts:[
+          {label:'Mensagem de aprovação / admissão',
+           text:`Olá, [NOME DO CANDIDATO]! Vamos iniciar o seu check-in? 🎉
+
+Temos o prazer de informar que você foi aprovadx no processo seletivo para a posição de [CARGO] na Carpediem Homes! 🏡
+
+Ficamos muito impressionados com o seu desempenho e suas habilidades, que se alinham perfeitamente aos valores e necessidades da nossa empresa. Estamos muito empolgados em tê-lx como parte do nosso time!
+
+Confirmando as informações da vaga:
+
+💰 Salário base: R$ [VALOR] + R$ 41,00 de auxílio por dia trabalhado (alimentação + transporte)
+📋 Regime: CLT (44h semanais)
+📅 Escala: [ESCALA] — folga fixa na semana e folga em dois domingos no mês
+📍 Local de Trabalho: [LOCAL]
+⏰ Horário de Trabalho: [HORÁRIO]
+
+Gostaríamos de saber se você aceita fazer parte do nosso time na Carpediem Homes! 😊`}
+        ]
+      },
+      neg:{label:'Não selecionado', action:'Candidato não selecionado após análise consolidada. Informar via WhatsApp ou ligação. Prazo: até 1 semana.',
+        scripts:[
+          {label:'Mensagem de desclassificação',
+           text:`Olá, [NOME DO CANDIDATO], tudo bem?
+
+Primeiramente, gostaria de te agradecer, de forma sincera, por todo o tempo e dedicação que você investiu no nosso processo seletivo. Sabemos que participar de um processo exige disponibilidade e expectativa, por isso valorizamos muito o seu interesse em fazer parte do nosso time.
+
+Após uma análise cuidadosa, neste momento não daremos continuidade com a sua candidatura. Ainda assim, isso não diminui de forma alguma a qualidade do seu perfil.
+
+Te desejamos muito sucesso nos seus próximos passos e quem sabe os nossos caminhos possam se cruzar em outras oportunidades.
+
+Atenciosamente,
+[SEU NOME] — Gente & Gestão · Carpediem Homes`},
+          {label:'Mensagem com demora no retorno',
+           text:`Olá, [NOME DO CANDIDATO], tudo bem?
+
+Antes de tudo, quero te pedir desculpas pela demora no retorno. Tivemos alguns alinhamentos internos ao longo do processo, o que acabou impactando o nosso tempo de resposta.
+
+Aproveito também para agradecer, de forma sincera, por todo o tempo e dedicação que você investiu no nosso processo seletivo. Sabemos que participar de um processo exige disponibilidade e expectativa, por isso valorizamos muito o seu interesse em fazer parte do nosso time.
+
+Após uma análise cuidadosa, neste momento não daremos continuidade com a sua candidatura. Ainda assim, isso não diminui de forma alguma a qualidade do seu perfil.
+
+Te desejamos muito sucesso nos seus próximos passos e quem sabe os nossos caminhos possam se cruzar em outras oportunidades.
+
+Atenciosamente,
+[SEU NOME] — Gente & Gestão · Carpediem Homes`}
+        ]
+      }
+    }
+  },
+  {
+    id:9, t:'Proposta e contratação', ic:'ti-file-check', r:['GP'], sla:'≤ 2 dias após ok',
+    obj:'Apresentar a proposta formal ao candidato aprovado e confirmar o aceite.',
+    it:['GP apresenta proposta formal ao candidato aprovado','Informar cargo e salário','Informar benefícios e jornada de trabalho','Comunicar a data prevista de início das atividades','Confirmar interesse e disponibilidade do candidato','Contato realizado via WhatsApp ou ligação telefônica'],
+    obs:null
+  },
+  {
+    id:10, t:'Admissão', ic:'ti-check', r:['GP'], sla:'Total ≤ 30 dias',
+    obj:'Finalizar o processo admissional com documentação completa e preparar a integração do novo colaborador.',
+    richLabel:'Documentação e procedimentos',
+    richContent:`<div class="adm-intro">Após o aceite formal da proposta, o candidato deverá receber orientação completa sobre documentação, prazos e data prevista para início das atividades. Todos os documentos devem ser enviados em formato legível, preferencialmente digitalizados ou fotografados com boa qualidade.</div>
+<div class="adm-grid">
+  <div class="adm-card">
+    <div class="adm-card-hdr"><i class="ti ti-id-badge"></i>Documentos Pessoais</div>
+    <ul class="adm-list">
+      <li>RG</li>
+      <li>CPF</li>
+      <li>Comprovante de residência atualizado</li>
+      <li>Título de eleitor</li>
+      <li>Comprovante de escolaridade</li>
+      <li>Certidão de nascimento ou casamento</li>
+      <li>Carteira de Trabalho</li>
+      <li>Cartão PIS (caso não conste na Carteira de Trabalho)</li>
+      <li>Certificado de Reservista (candidatos do sexo masculino)</li>
+      <li>Comprovante de chave PIX para pagamento salarial</li>
+      <li>E-mail pessoal atualizado</li>
+      <li>Foto para crachá (frontal, sem filtros e sem acessórios que dificultem a identificação)</li>
+    </ul>
+  </div>
+  <div class="adm-right">
+    <div class="adm-card">
+      <div class="adm-card-hdr"><i class="ti ti-users"></i>Documentação de Dependentes</div>
+      <ul class="adm-list">
+        <li>Certidão de nascimento dos filhos menores de 14 anos</li>
+        <li>CPF dos dependentes</li>
+        <li>Cartão de vacinação dos dependentes</li>
+      </ul>
+    </div>
+    <div class="adm-card">
+      <div class="adm-card-hdr"><i class="ti ti-settings"></i>Procedimentos Admissionais</div>
+      <ul class="adm-list">
+        <li>Realizar o cadastro do colaborador nos sistemas internos</li>
+        <li>Providenciar a elaboração dos documentos contratuais</li>
+        <li>Solicitar criação de acessos e permissões</li>
+        <li>Comunicar formalmente o gestor sobre a data de início</li>
+        <li>Organizar os recursos necessários para a integração</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="aso-section">
+  <div class="aso-hdr"><i class="ti ti-stethoscope"></i>Exame Admissional — ASO<span class="aso-sla">SLA: 72 horas</span></div>
+  <div class="aso-body">
+    <div class="aso-step">
+      <div class="aso-step-top"><span class="aso-step-num">1</span><span class="aso-step-title">Solicitar pagamento ao financeiro</span></div>
+      <p class="aso-step-desc">Solicitar ao financeiro que o pagamento seja feito para o novo colaborador ir até a clínica.<br>Acesso: <strong>Jestor → Chamado Financeiro → Solicitação de Pagamento</strong><br>Dependência: Financeiro — pagamento realizado em até 24h.</p>
+      <span class="aso-city-label">Cidades que utilizam este fluxo de pagamento</span>
+      <div class="aso-city-chips">
+        <span class="aso-chip">Natal</span>
+        <span class="aso-chip">João Pessoa</span>
+        <span class="aso-chip">Ceará</span>
+        <span class="aso-chip">Ipojuca</span>
+      </div>
+      <div class="aso-exceptions">
+        <div class="aso-exc-item"><i class="ti ti-alert-triangle"></i><span><strong>Salvador:</strong> processo inclui exame de sangue</span></div>
+        <div class="aso-exc-item"><i class="ti ti-info-circle"></i><span><strong>Recife:</strong> contrato de faturamento com a Amplamed — basta enviar o colaborador diretamente, sem pagamento antecipado</span></div>
+        <div class="aso-exc-item"><i class="ti ti-search"></i><span><strong>Rio de Janeiro:</strong> verificar procedimento local</span></div>
+      </div>
+      <a class="det-link-item" href="https://carpediemhomes.jestor.fun/app/aeec7ed06f9452ad3c633?m=createRecordModal&.object=pagamentos_gerais" target="_blank" rel="noopener"><i class="ti ti-external-link"></i><span>Solicitação de Pagamento no Jestor</span></a>
+    </div>
+    <div class="aso-step">
+      <div class="aso-step-top"><span class="aso-step-num">2</span><span class="aso-step-title">Comunicação com o colaborador</span></div>
+      <p class="aso-step-desc">Enviar mensagem com todos os dados para realização do exame. Adaptações são necessárias para cada cidade. Ao receber a foto do ASO, verificar se <strong>função, nome e CNPJ</strong> estão corretos.</p>
+      <div class="script-box">
+        <div class="script-label">Modelo de mensagem — ASO Admissional</div>
+        <pre class="script-text" id="aso-msg">Seguem informações para o exame admissional:
+
+Dados da empresa
+Razão Social: CARPEDIEM HOMES SERVIÇOS LTDA
+CNPJ: 56.922.485/0001-25
+Endereço: R. Moacyr da Cunha Melo, 8969, Ponta Negra, Natal-RN, CEP: 59.090-110
+
+Nome: [NOME DO COLABORADOR]
+Função: [FUNÇÃO]
+Setor: [SETOR]
+
+Exame: ASO admissional
+
+Clínica: [NOME DA CLÍNICA]
+Contato: [TELEFONE]
+Endereço: [ENDEREÇO DA CLÍNICA]
+
+Data: [DATA]
+Horário de atendimento: [HORÁRIO]
+
+Observações: Após conclusão, nos envie uma foto do ASO Admissional.</pre>
+        <button class="copy-btn" onclick="copyAsoScript(this)"><i class="ti ti-copy"></i>Copiar</button>
+      </div>
+    </div>
+  </div>
+</div>`,
+    obs:'Admissão concluída somente após validação de toda a documentação obrigatória, formalização contratual e recebimento do ASO com dados conferidos (função, nome e CNPJ).'
+  }
+];
+
+// ─── STATE ──────────────────────────────────────────────────────────────────
+let lockedId = null;
+const selOutcomes = {};
+const selDivTab = {};
+const RM = {'GP':'Gestão de Pessoas','GS':'Gestor Solicitante','GS*':'Gestor Solicitante (opcional)'};
+const OC_IC = {pos:'ti-check', wait:'ti-clock', neg:'ti-x'};
+
+// ─── BUILD FLOW ──────────────────────────────────────────────────────────────
+function buildFlow() {
+  const fl = document.getElementById('fc-flow');
+  const stepsRow = document.createElement('div'); stepsRow.className = 'steps-row';
+  const outRow   = document.createElement('div'); outRow.className   = 'outcome-row';
+
+  S.forEach((s, i) => {
+    // Card
+    const card = document.createElement('div');
+    card.className = 'step-card';
+    card.id = 'sc-' + s.id;
+    const badges = s.r.map(r => `<span class="badge ${r.startsWith('GS')?'badge-gs':'badge-gp'}">${r}</span>`).join('');
+    card.innerHTML = `<div class="step-num">${s.id}</div><i class="ti ${s.ic} step-icon"></i><div class="step-title">${s.t}</div><div class="badge-row">${badges}</div>${s.sla?`<span class="badge-sla">${s.sla}</span>`:''}`;
+    card.addEventListener('click', () => toggleLock(s.id));
+    stepsRow.appendChild(card);
+    if (i < S.length-1) { const a=document.createElement('div');a.className='fc-arrow';stepsRow.appendChild(a); }
+
+    // Outcome column
+    const ocol = document.createElement('div'); ocol.className='ocol'; ocol.id='oc-'+s.id;
+    if (s.outcomes) {
+      Object.keys(s.outcomes).forEach(k => {
+        const btn = document.createElement('button');
+        btn.className = `oflow-btn ${(k==='inv'||k==='inv2')?'wait':k}`;
+        btn.id = `ofb-${s.id}-${k}`;
+        btn.textContent = s.outcomes[k].label;
+        btn.addEventListener('click', e => { e.stopPropagation(); selectOutcome(s.id, k); });
+        ocol.appendChild(btn);
+      });
+    }
+    outRow.appendChild(ocol);
+    if (i < S.length-1) { const sp=document.createElement('div');sp.className='ocol-spacer';outRow.appendChild(sp); }
+  });
+
+  fl.appendChild(stepsRow);
+  fl.appendChild(outRow);
+  const fn=document.createElement('p');fn.className='footer-note';
+  fn.innerHTML='* GS: participação opcional na entrevista &nbsp;·&nbsp; retorno aos candidatos via WhatsApp ou telefone';
+  fl.appendChild(fn);
+}
+
+// ─── INTERACTIONS ───────────────────────────────────────────────────────────
+function toggleLock(id) {
+  if (lockedId === id) {
+    document.getElementById('sc-'+id).classList.remove('locked');
+    lockedId = null;
+    renderPanel(null);
+  } else {
+    if (lockedId) document.getElementById('sc-'+lockedId)?.classList.remove('locked');
+    lockedId = id;
+    document.getElementById('sc-'+id).classList.add('locked');
+    renderPanel(S.find(s => s.id === id));
+  }
+}
+
+function selectOutcome(stepId, key) {
+  if (selOutcomes[stepId] === key) { delete selOutcomes[stepId]; }
+  else { selOutcomes[stepId] = key; }
+
+  // Lock to step
+  if (lockedId !== stepId) {
+    if (lockedId) document.getElementById('sc-'+lockedId)?.classList.remove('locked');
+    lockedId = stepId;
+    document.getElementById('sc-'+stepId).classList.add('locked');
+  }
+
+  // Update mini buttons in flow
+  const step = S.find(s => s.id === stepId);
+  if (step?.outcomes) {
+    Object.keys(step.outcomes).forEach(k => {
+      const btn = document.getElementById(`ofb-${stepId}-${k}`);
+      if (btn) btn.className = `oflow-btn ${(k==='inv'||k==='inv2')?'wait':k}${selOutcomes[stepId]===k?' sel':''}`;
+    });
+  }
+  renderPanel(step);
+}
+
+function setDivTab(stepId, key, el) {
+  selDivTab[stepId] = key;
+  // Update tab styles
+  el.closest('.div-tabs-wrap').querySelectorAll('.div-tab').forEach(t => {
+    t.className = `div-tab${t.dataset.key==='dif'?' dif':''}${t.dataset.key===key?' act':''}`;
+  });
+  el.closest('.div-tabs-wrap').querySelectorAll('.div-tab-pane').forEach(p => {
+    p.className = `div-tab-pane${p.dataset.key===key?' show':''}`;
+  });
+}
+
+// ─── RENDER PANEL ────────────────────────────────────────────────────────────
+function renderPanel(step) {
+  const panel = document.getElementById('fc-det');
+  if (!step) {
+    panel.innerHTML = '<p class="det-empty"><i class="ti ti-hand-click"></i>Clique em uma etapa para ver os detalhes</p>';
+    return;
+  }
+
+  const rB  = step.r.map(r => `<span class="${r.startsWith('GS')?'det-bgs':'det-bgp'}">${RM[r]||r}</span>`).join('');
+  const slaB = step.sla ? `<span class="det-bsla"><i class="ti ti-clock"></i>${step.sla}</span>` : '';
+
+  // Right column content
+  let right = '';
+  if (step.richContent) {
+    right = `<div class="det-label">${step.richLabel || 'Como funciona'}</div>${step.richContent}`;
+  } else if (step.divGroups) {
+    const activeKey = selDivTab[step.id] || step.divGroups[0].key;
+    const tabs = step.divGroups.map(g =>
+      `<button class="div-tab${g.key==='dif'?' dif':''}${g.key===activeKey?' act':''}" data-key="${g.key}" onclick="setDivTab(${step.id},'${g.key}',this)"><i class="ti ${g.ic}"></i>${g.label}</button>`
+    ).join('');
+    const panes = step.divGroups.map(g => {
+      const items = g.items.map(it => `<div class="div-pane-item"><i class="ti ti-chevron-right"></i><span>${it}</span></div>`).join('');
+      return `<div class="div-tab-pane${g.key===activeKey?' show':''}" data-key="${g.key}">${items}</div>`;
+    }).join('');
+    let preHtml = '';
+    if (step.preItems) {
+      const pits = step.preItems.map(i => `<div class="pre-item"><i class="ti ti-checkbox"></i><span>${i}</span></div>`).join('');
+      preHtml = `<div class="pre-items-wrap"><div class="pre-items-title">Preparação na Sólides RH</div><div class="pre-items">${pits}</div></div>`;
+    }
+    right = `<div class="det-label">Ações de divulgação</div>${preHtml}<div class="div-tabs-wrap"><div class="div-tabs">${tabs}</div>${panes}</div>`;
+  } else {
+    const items = (step.it||[]).map(a => `<div class="det-item"><i class="ti ti-chevron-right"></i><span>${a}</span></div>`).join('');
+    right = `<div class="det-label">Atividades</div><div class="det-items">${items}</div>`;
+  }
+
+  const obsHtml = step.obs
+    ? `<div class="det-obs"><p><i class="ti ti-info-circle"></i><span>${step.obs}</span></p></div>`
+    : '';
+
+  const linksHtml = step.links ? `<div class="det-links"><div class="det-links-lbl"><i class="ti ti-link"></i>Materiais de apoio</div>${step.links.map(l=>`<a class="det-link-item" href="${l.url}" target="_blank" rel="noopener"><i class="ti ${l.ic}"></i><span>${l.label}</span></a>`).join('')}</div>` : '';
+
+  // Outcomes
+  const OC_IC_EXT = {pos:'ti-check', wait:'ti-clock', neg:'ti-x', inv:'ti-mail', inv2:'ti-mail'};
+  let outHtml = '';
+  if (step.outcomes) {
+    const selKey = selOutcomes[step.id];
+    const btns = Object.keys(step.outcomes).map(k => {
+      const oc = step.outcomes[k];
+      const ic = OC_IC_EXT[k] || OC_IC[k] || 'ti-point';
+      const cls = (k==='inv'||k==='inv2') ? 'wait' : k;
+      return `<button class="det-oc-btn ${cls}${selKey===k?' act':''}" onclick="selectOutcome(${step.id},'${k}')"><i class="ti ${ic}"></i>${oc.label}</button>`;
+    }).join('');
+
+    let detContent = '';
+    if (selKey && step.outcomes[selKey]) {
+      const oc = step.outcomes[selKey];
+      let scriptHtml = '';
+      if (oc.scripts && oc.scripts.length) {
+        const boxes = oc.scripts.map((s,idx) =>
+          `<div><div class="script-sub-label">${s.label}</div><div class="script-box" style="margin-bottom:0"><pre class="script-text" id="st-${step.id}-${idx}">${s.text}</pre><button class="copy-btn" onclick="copyScriptMulti(${step.id},${idx},this)"><i class="ti ti-copy"></i>Copiar</button></div></div>`
+        ).join('');
+        scriptHtml = `<div class="script-group">${boxes}</div>`;
+      } else if (oc.script) {
+        scriptHtml = `<div class="script-box"><div class="script-label">Sugestão de mensagem</div><pre class="script-text" id="st-${step.id}">${oc.script}</pre><button class="copy-btn" onclick="copyScript(${step.id},this)"><i class="ti ti-copy"></i>Copiar</button></div>`;
+      }
+      detContent = `<div class="oc-action"><i class="ti ti-arrow-right"></i><span>${oc.action}</span></div>${scriptHtml}`;
+    }
+
+    outHtml = `<div class="det-outcomes"><div class="det-outcomes-lbl">Resultado da etapa</div><div class="det-oc-btns">${btns}</div>${detContent}</div>`;
+  }
+
+  panel.innerHTML = `<div class="det-body">
+    <div class="det-left">
+      <div class="det-header">
+        <div class="det-circle"><i class="ti ${step.ic}"></i></div>
+        <div><span class="det-etapa">Etapa ${step.id}</span><div class="det-title">${step.t}</div></div>
+      </div>
+      <div class="det-badges">${rB}${slaB}</div>
+      <p class="det-obj">${step.obj}</p>
+    </div>
+    <div class="det-right">
+      ${right}
+      ${obsHtml}
+      ${linksHtml}
+      ${outHtml}
+    </div>
+  </div>`;
+}
+
+// ─── COPY ────────────────────────────────────────────────────────────────────
+function copyRefScript(btn) {
+  const pre = btn.previousElementSibling;
+  if (!pre) return;
+  navigator.clipboard.writeText(pre.textContent.trim()).then(() => {
+    btn.classList.add('ok');
+    btn.innerHTML = '<i class="ti ti-check"></i>Copiado!';
+    setTimeout(() => { btn.classList.remove('ok'); btn.innerHTML = '<i class="ti ti-copy"></i>Copiar'; }, 2200);
+  });
+}
+
+function copyAsoScript(btn) {
+  const el = document.getElementById('aso-msg');
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent).then(() => {
+    btn.classList.add('ok');
+    btn.innerHTML = '<i class="ti ti-check"></i>Copiado!';
+    setTimeout(() => { btn.classList.remove('ok'); btn.innerHTML = '<i class="ti ti-copy"></i>Copiar'; }, 2200);
+  });
+}
+
+function copyScriptMulti(stepId, idx, btn) {
+  const el = document.getElementById(`st-${stepId}-${idx}`);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent).then(() => {
+    btn.classList.add('ok');
+    btn.innerHTML = '<i class="ti ti-check"></i>Copiado!';
+    setTimeout(() => { btn.classList.remove('ok'); btn.innerHTML = '<i class="ti ti-copy"></i>Copiar'; }, 2200);
+  });
+}
+
+function copyScript(stepId, btn) {
+  const el = document.getElementById('st-'+stepId);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent).then(() => {
+    btn.classList.add('ok');
+    btn.innerHTML = '<i class="ti ti-check"></i>Copiado!';
+    setTimeout(() => { btn.classList.remove('ok'); btn.innerHTML = '<i class="ti ti-copy"></i>Copiar'; }, 2200);
+  });
+}
+
+// ─── SMOOTH SCROLL ───────────────────────────────────────────────────────────
+document.querySelectorAll('.nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const el = document.querySelector(a.getAttribute('href'));
+    if (el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+buildFlow();
+</script>
+</body>
+</html>
